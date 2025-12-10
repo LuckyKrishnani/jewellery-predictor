@@ -1,0 +1,98 @@
+# Jewelry Weight Predictor Configuration
+
+# Data Settings
+data:
+  dataset_path: "data/checkpoints/weights.csv"
+  images_dir: "data/checkpoints/images_datset"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  random_seed: 42
+  max_items: 100
+
+# Scraping Settings
+scraping:
+  websites:
+    - name: "Bluestone"
+      url: "https://www.bluestone.com"
+      enabled: true
+    - name: "Tanishq"
+      url: "https://www.tanishq.co.in"
+      enabled: true
+    - name: "CaratLane"
+      url: "https://www.caratlane.com"
+      enabled: true
+    - name: "Malabar Gold"
+      url: "https://www.malabargoldanddiamonds.com"
+      enabled: true
+  timeout: 30
+  retry_attempts: 3
+  delay_between_requests: 2
+
+# Model Settings
+model:
+  architecture: "convnext_tiny"  # Options: convnext_tiny, efficientnet_b3, resnet50
+  pretrained: true
+  input_size: 224
+  dropout: 0.3
+  freeze_backbone: false
+
+# Training Settings
+training:
+  batch_size: 4
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  early_stopping_patience: 10
+  checkpoint_dir: "data/checkpoints"
+  best_model_name: "best_model.pth"
+
+# Augmentation Settings
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.2
+    rotation_limit: 15
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    blur_limit: 3
+  val:
+    enabled: false
+
+# Affordability Settings
+affordability:
+  weight_ranges:
+    - name: "Light"
+      min: 0.0
+      max: 2.5
+    - name: "Medium-Light"
+      min: 2.35
+      max: 5.0
+    - name: "Medium"
+      min: 5.0
+      max: 9.65
+    - name: "Heavy"
+      min: 9.65
+      max: 20.0
+    - name: "Very Heavy"
+      min: 20.0
+      max: 100.0
+  
+  # Gold price per gram (INR) - can be updated dynamically
+  gold_price_per_gram: 6500
+  platinum_price_per_gram: 3500
+  
+  # Making charges percentage
+  making_charges_percent: 15
+  
+  # GST percentage
+  gst_percent: 3
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  log_level: "info"

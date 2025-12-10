@@ -1,0 +1,7 @@
+id,title,metal,source,actual_weight,predicted_weight,absolute_error,percentage_error
+8,CaratLane Infinity Pendant,Gold,CaratLane,3.15,8.643017,5.4930167,174.38148
+43,Traditional Vanki Armlet,Gold,Malabar Gold,14.3,8.447405,5.8525953,40.92724
+15,Tanishq Mangalsutra Pendant,Gold,Tanishq,4.5,8.447405,3.9474049,87.72011
+29,Contemporary Geometric Pendant,Gold,CaratLane,2.4,8.447405,6.047405,251.97517
+52,Infinity Symbol Ring,Gold,Bluestone,2.05,8.447405,6.3974047,312.06854
+39,Gold Anklet Pair,Gold,Malabar Gold,8.9,8.447405,0.45259476,5.085335
